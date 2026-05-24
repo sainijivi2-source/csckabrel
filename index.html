@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Citizen Service Centre - Gourav Saini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#eef4ff;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:#00c896;
+      color:#fff;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.72)),
+      url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero{
+      color:#fff;
+      max-width:1000px;
+      animation:fadeIn 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:70px;
+      font-weight:800;
+      margin-bottom:15px;
+      text-shadow:0 0 20px rgba(0,0,0,0.5);
+      line-height:1.2;
+    }
+
+    .hero h2{
+      font-size:30px;
+      margin-bottom:20px;
+      color:#00ffd5;
+      font-weight:600;
+    }
+
+    .hero p{
+      font-size:19px;
+      line-height:1.9;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 40px;
+      background:linear-gradient(45deg,#00c896,#00e4aa);
+      color:#fff;
+      text-decoration:none;
+      border-radius:50px;
+      font-size:18px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+      background:linear-gradient(45deg,#009f78,#00c896);
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:80px 7%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:60px;
+      color:#0b2c53;
+      position:relative;
+      font-weight:700;
+    }
+
+    .section-title::after{
+      content:'';
+      width:100px;
+      height:5px;
+      background:#00c896;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-15px;
+      border-radius:20px;
+    }
+
+    /* SERVICES */
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:#fff;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 12px 30px rgba(0,0,0,0.08);
+      text-decoration:none;
+      color:#222;
+      position:relative;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 18px 40px rgba(0,0,0,0.16);
+    }
+
+    .service-card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .service-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .service-content{
+      padding:22px;
+    }
+
+    .service-content h3{
+      margin-bottom:12px;
+      color:#0b2c53;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .service-content p{
+      font-size:15px;
+      color:#666;
+      line-height:1.7;
+    }
+
+    .click-text{
+      margin-top:15px;
+      display:inline-block;
+      color:#00a87e;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* ABOUT */
+
+    .about{
+      background:linear-gradient(135deg,#0b2c53,#103b70);
+      color:#fff;
+      border-radius:30px;
+      padding:60px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .about h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#00ffd5;
+    }
+
+    .about p{
+      font-size:18px;
+      line-height:1.9;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:#fff;
+      border-radius:30px;
+      padding:50px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-box h3{
+      font-size:30px;
+      margin-bottom:20px;
+      color:#0b2c53;
+    }
+
+    .contact-box p{
+      margin-bottom:15px;
+      font-size:17px;
+      line-height:1.9;
+      color:#444;
+    }
+
+    .social a{
+      display:inline-block;
+      margin-top:15px;
+      padding:14px 28px;
+      background:#E1306C;
+      color:#fff;
+      text-decoration:none;
+      border-radius:40px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .social a:hover{
+      background:#b81d57;
+      transform:translateY(-4px);
+    }
+
+    .whatsapp-btn{
+      display:inline-block;
+      margin-top:20px;
+      padding:15px 30px;
+      background:#25D366;
+      color:#fff;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .whatsapp-btn:hover{
+      background:#16b858;
+      transform:translateY(-4px);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#071b34;
+      color:#fff;
+      text-align:center;
+      padding:30px;
+      margin-top:60px;
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    /* FLOATING BUTTON */
+
+    .floating-whatsapp{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:#fff;
+      padding:16px 22px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+      z-index:1000;
+      transition:0.3s;
+    }
+
+    .floating-whatsapp:hover{
+      transform:scale(1.08);
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero h2{
+        font-size:24px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .about{
+        padding:35px 20px;
+      }
+
+      .contact{
+        padding:35px 20px;
+      }
+
+      .service-content h3{
+        font-size:21px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- FLOATING WHATSAPP -->
+
+<a class="floating-whatsapp"
+href="https://wa.me/918295970192" target="_blank">
+💬 WhatsApp
+</a>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="hero">
+
+    <h1>Citizen Service Centre</h1>
+
+    <h2>CSC e-Governance Services India Ltd</h2>
+
+    <p>
+      Government Services • Online Forms • Banking • Insurance • PAN Card • Aadhaar Services • CSC Digital Seva
+      <br><br>
+      संचालक - <strong>Gourav Saini</strong>
+    </p>
+
+    <a href="#services" class="btn">Explore Services</a>
+
+  </div>
+
+</header>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+  <h2 class="section-title">Our Premium Services</h2>
+
+  <div class="services">
+
+    <!-- CARD -->
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Aadhaar Services</h3>
+        <p>Aadhaar Update, Mobile Linking, Address Correction & Biometric Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>PAN Card Services</h3>
+        <p>New PAN Card Apply, PAN Correction & Instant e-PAN Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Government Schemes</h3>
+        <p>All Government Yojana Registration & Online Form Filling Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Banking Services</h3>
+        <p>Money Transfer, AEPS, Cash Withdrawal, Mini Statement & Banking Solutions.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1521790797524-b2497295b8a0?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Insurance Services</h3>
+        <p>Life Insurance, Vehicle Insurance & Health Insurance Facilities.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Education Services</h3>
+        <p>College Admission, Scholarship Form, Exam Form & Online Result Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Bill Payments</h3>
+        <p>Electricity Bill, Water Bill, FASTag, Mobile Recharge & Digital Payments.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Online Form Services</h3>
+        <p>All State & Central Government Online Forms Available Here.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <!-- EXTRA SERVICES -->
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Railway & Flight Ticket</h3>
+        <p>Train Ticket Booking, Flight Ticket & Bus Reservation Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Resume & Typing Work</h3>
+        <p>Resume Making, Hindi/English Typing, Lamination & Printing Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Voter ID Services</h3>
+        <p>New Voter ID, Correction, Address Update & Download Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/918295970192" target="_blank" class="service-card">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1200&auto=format&fit=crop">
+      <div class="service-content">
+        <h3>Income Certificate</h3>
+        <p>Income, Caste, Residence & Other Government Certificate Services.</p>
+        <span class="click-text">Click For Service →</span>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section>
+
+  <div class="about">
+
+    <h2>About CSC Centre</h2>
+
+    <p>
+      Welcome to Citizen Service Centre (CSC). We provide all types of Digital India and e-Governance services
+      with fast, secure and reliable support. Our mission is to make government and online services easily
+      accessible for every citizen with professional support and trusted solutions.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section>
+
+  <h2 class="section-title">Contact Details</h2>
+
+  <div class="contact">
+
+    <div class="contact-grid">
+
+      <div class="contact-box">
+
+        <h3>Office Address</h3>
+
+        <p>
+          <strong>Gourav Saini</strong><br>
+          Citizen Service Centre<br>
+          Village Kabrel<br>
+          Tehsil Adampur<br>
+          District Hisar, Haryana - 125052
+        </p>
+
+        <p>
+          📞 8295970192
+        </p>
+
+        <p>
+          CSC e-Governance Services India Ltd
+        </p>
+
+        <a href="https://wa.me/918295970192"
+        target="_blank"
+        class="whatsapp-btn">
+        Contact On WhatsApp
+        </a>
+
+      </div>
+
+      <div class="contact-box">
+
+        <h3>Follow On Instagram</h3>
+
+        <p>
+          Stay connected for latest updates, digital services, government schemes and CSC related information.
+        </p>
+
+        <div class="social">
+
+          <a href="https://www.instagram.com/jivi.saini1?igsh=c3JmdmY2eW92eXYw"
+          target="_blank">
+          Visit Instagram Profile
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 Citizen Service Centre | Designed By Gourav Saini
+  <br>
+  Digital India • CSC Services • Fast & Secure Online Solutions
+
+</footer>
+
+</body>
+</html>
